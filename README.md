@@ -10,7 +10,7 @@ A shell script (and Automator Quick Action) for macOS that merges a folder of au
 2. Converts every audio file in a folder to AAC (Apple's `afconvert` first, ffmpeg's encoder as a fallback for formats `afconvert` can't read).
 3. Joins the parts with ffmpeg, adds the book title and one chapter per file, and writes `Book Folder.m4b` next to the folder.
 
-Supported input types: mp3, mp2, aac, m4a, wav, aif, aiff, aifc, flac, ogg, oga, opus, wma, wv, ape, caf. Files are joined in sorted filename order. A popup tells you if a folder holds an unsupported file type or a file that can't be read.
+Supported input types: mp3, mp2, aac, m4a, m4b, wav, aif, aiff, aifc, flac, ogg, oga, opus, wma, wv, ape, caf. Files are joined in sorted filename order. A popup tells you if a folder holds an unsupported file type or a file that can't be read.
 
 ## Requirements
 
