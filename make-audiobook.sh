@@ -1,5 +1,5 @@
 #!/bin/bash
-# make-audiobook.sh
+# make-audiobook.sh  v0.1.0
 # Merges a folder of audio files into one chaptered .m4b audiobook.
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
@@ -22,8 +22,9 @@
 #   afconvert        : Apple Inc., included with macOS
 #   Written with help from Claude (Anthropic)
 #
-# Requires: macOS (written for 10.14), ffmpeg and ffprobe installed
-# Status  : hobby project, early draft, no support promised
+# Requires: macOS (written for 10.14), ffmpeg and ffprobe installed (use which ffmpeg if you have  
+# path errors)
+# Status  : hobby project, tested with a few filetypes, no support promised (but I'll probably try)
 #
 # Usage
 #   Terminal      : ./make-audiobook.sh "/path/to/Book Folder"
@@ -35,6 +36,7 @@
 # Log   : ~/Library/Logs/make-audiobook.log
 
 # ---------- Settings ----------
+VERSION="0.1.0"
 FF="${FF:-/usr/local/bin/ffmpeg}"     # path to ffmpeg (override with FF=/other/path)
 FP="${FP:-/usr/local/bin/ffprobe}"    # path to ffprobe (override with FP=/other/path)
 BITRATE="192000"   # AAC bitrate in bits per second (192000 = 192 kbps)
@@ -57,6 +59,7 @@ mkdir -p "$(dirname "$LOG")"
 if [ "$HAVE_TTY" = 1 ]; then exec > >(tee -a "$LOG") 2>&1; else exec >> "$LOG" 2>&1; fi
 
 log() { printf '%s  %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*"; }
+log "===== Run started (v$VERSION). Folders received: $# ====="
 
 FFLOG="error"                                    # ffmpeg prints errors only...
 if [ "$DEBUG" = "1" ]; then FFLOG="info"; set -x; fi   # ...unless debugging
@@ -88,8 +91,6 @@ progress() {
   printf '\r[%s] %3d%%  %d/%d  elapsed %02d:%02d  ETA %02d:%02d   ' \
     "$bar" "$pct" "$done" "$total" $((elapsed/60)) $((elapsed%60)) $((eta/60)) $((eta%60)) > /dev/tty
 }
-
-log "===== Run started. Folders received: $# ====="
 
 # Check the tools exist before doing anything
 if [ ! -x "$FF" ] || [ ! -x "$FP" ]; then
