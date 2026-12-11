@@ -42,7 +42,7 @@ RATE="44100"       # sample rate every file is converted to
 CHANNELS="2"       # 2 = stereo, 1 = mono
 
 # Audio file types the script accepts (lowercase, separated by spaces)
-EXTS="mp3 mp2 aac m4a wav aif aiff aifc flac ogg oga opus wma wv ape caf"
+EXTS="mp3 mp2 aac m4a m4b wav aif aiff aifc flac ogg oga opus wma wv ape caf"
 
 # Common non-audio files that are silently ignored
 IGNORE="jpg jpeg png gif bmp txt nfo pdf m3u m3u8 cue log sfv md5 xml json html htm url ini db plist rtf"
