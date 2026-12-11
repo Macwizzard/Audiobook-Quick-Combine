@@ -1,5 +1,5 @@
 #!/bin/bash
-# make-audiobook.sh  v0.1.0
+# make-audiobook.sh  v0.1.1
 # Merges a folder of audio files into one chaptered .m4b audiobook.
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
